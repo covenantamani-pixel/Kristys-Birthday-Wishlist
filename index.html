@@ -78,8 +78,6 @@ button:disabled{opacity:.55;cursor:default}
 <img class="photo" id="simg" src="img/jelly.jpg" alt="Kristy"><div class="row" id="choices"></div>
 </section>
 
-<section aria-label="My song"><h2>My song right now</h2>
-<iframe title="Best Part by Daniel Caesar featuring H.E.R." src="https://embed.music.apple.com/de/album/best-part-feat-h-e-r/1799080774?i=1799080776&amp;l=en-GB" height="175" style="width:100%;max-width:100%;border:0;border-radius:12px" allow="autoplay *; encrypted-media *" loading="lazy"></iframe></section>
 <h2>My wishes</h2>
 <article class="box"><h3>Jordan 1s</h3><p>👟 Any style, any colour. <strong>EU 39.5 / 40</strong></p><p class="quip">My feet have been manifesting these all year.</p><button class="pick" data-pic="crown" data-msg="All hail! The Queen approves your taste. You may now kiss the crown.">I&#39;ll get this</button></article>
 <article class="box"><div class=pics><img src="img/nb550.jpg" alt="New Balance"><img src="img/nb530.jpg" alt="New Balance"></div><h3>New Balance</h3><p>Like these, or surprise me. <strong>EU 39.5 / 40</strong></p><p class="quip">I promise to walk everywhere. Okay, to the fridge.</p><button class="pick" data-pic="peace" data-msg="Yo, you're getting me the NBs?! Certified bestie behaviour.">I&#39;ll get this</button></article>
@@ -91,10 +89,9 @@ button:disabled{opacity:.55;cursor:default}
 <article class="box"><div class="pics"><img src="img/teddy.jpg" alt="A big teddy bear"></div><h3>A stuffed toy</h3><p>Something soft to cuddle.</p><p class="quip">Wanted: cuddle partner who never steals the blanket.</p><button class="pick" data-pic="pout" data-msg="A cuddle buddy?! Careful, I might replace you with it. (Joking.)">I&#39;ll get this</button></article>
 <article class="box"><h3>Something you think I'd love</h3><p>You know me. Stuck? Shake the surprise jar.</p>
 <p id="surprise" aria-live="polite">Your idea will appear here.</p><div class="row"><p class="quip">Impress me. No pressure. (Some pressure.)</p><button id="jar">Shake the jar</button><button class="pick" data-pic="crown" data-msg="A surprise?! I am acting calm. I am not calm.">I'll surprise you</button></div></article>
-<p><button id="song">🎵 Play my birthday song</button></p>
 <p><button id="party">Send Kristy some love</button></p>
 </main>
-<dialog id="pop" aria-labelledby="pt"><h3 id="pt">Yay, thank you!</h3><img id="pimg" src="img/crown.jpg" alt="Kristy"><p id="pmsg"></p><p><small id="tip">Keep it secret from me!</small></p><button id="undo" hidden>Undo, I picked by mistake</button> <button id="shut">Close</button></dialog>
+<dialog id="pop" aria-labelledby="pt"><h3 id="pt">Yay, thank you!</h3><img id="pimg" src="img/crown.jpg" alt="Kristy"><p id="pmsg"></p><p><small>Tell the other friends so nobody buys it twice. Keep it secret from me!</small></p><button id="shut">Close</button></dialog>
 <script>
 const $=id=>document.getElementById(id);
 let blown=false,shown="";
@@ -111,7 +108,7 @@ $("clock").hidden=today;
 document.body.classList.toggle("soon",!today&&days<=7);
 const state=today+":"+blown;if(state!==shown){shown=state;$("blow").disabled=!today||blown;$("blow").textContent=blown?"Happy birthday!":today?"Blow out the candle":"Blow it out on the 14th"}
 }
-$("blow").onclick=()=>{blown=true;$("candle").classList.add("out");tick();rain();sing()};
+$("blow").onclick=()=>{blown=true;$("candle").classList.add("out");tick();rain()};
 addEventListener("hashchange",tick);tick();setInterval(tick,1000);
 
 const S={
@@ -131,36 +128,7 @@ const ideas=["A bunch of red roses","Butterfly clips or a claw clip","Layered go
 let last=-1;
 $("jar").onclick=()=>{let i;do{i=Math.floor(Math.random()*ideas.length)}while(i===last);last=i;$("surprise").textContent=ideas[i]};
 $("party").onclick=rain;
-let ac;
-function sing(){
-if(ac)ac.close();ac=new (window.AudioContext||window.webkitAudioContext)();
-let t=ac.currentTime+.05;
-"392 .75,392 .25,440 1,392 1,523 1,494 2,392 .75,392 .25,440 1,392 1,587 1,523 2,392 .75,392 .25,784 1,659 1,523 1,494 1,440 2,698 .75,698 .25,659 1,523 1,587 1,523 2".split(",").forEach(n=>{
-const [f,d]=n.split(" ").map(Number),o=ac.createOscillator(),g=ac.createGain(),len=d*.45;
-o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);
-o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len});
-}
-$("song").onclick=()=>{sing();rain()};
-const API="https://script.google.com/macros/s/AKfycbykXV5dQcMpfApfM-rBnj4zj-DEKyVaw4z3pRn8bhgsrm5XLiZotVMHSex26P2eNO7Qeg/exec";
-let mine={};try{mine=JSON.parse(localStorage.getItem("mine"))||{}}catch(e){}
-const keep=()=>{try{localStorage.setItem("mine",JSON.stringify(mine))}catch(e){}};
-const gifts=[...document.querySelectorAll(".pick")].filter(b=>b.closest("article").querySelector("h3").textContent!=="Something you think I'd love");
-const nameOf=b=>b.closest("article").querySelector("h3").textContent;
-let current=null;
-async function call(q){const r=await fetch(API+"?"+new URLSearchParams(q),{cache:"no-store"});const j=await r.json();paint(j.taken);return j}
-function paint(taken){for(const b of gifts){const n=nameOf(b),has=taken.includes(n);if(!has&&mine[n]){delete mine[n];keep()}b.disabled=has&&!mine[n];b.textContent=has?(mine[n]?"You're getting this":"Already taken"):"I'll get this"}}
-function party(b){current=b;$("pimg").src="img/"+b.dataset.pic+".jpg";$("pmsg").textContent=b.dataset.msg;$("undo").hidden=!(API&&mine[nameOf(b)]);$("pop").showModal();rain()}
-document.querySelectorAll(".pick").forEach(b=>b.onclick=async()=>{
-  const n=nameOf(b);
-  if(!API||!gifts.includes(b)||mine[n]){party(b);return}
-  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to lock it in";setTimeout(()=>{delete b.dataset.sure;if(b.textContent==="Tap again to lock it in")b.textContent="I'll get this"},5000);return}
-  delete b.dataset.sure;b.disabled=true;b.textContent="Saving…";
-  const key=Math.random().toString(36).slice(2);
-  try{mine[n]=key;keep();const j=await call({action:"claim",gift:n,key});if(j.ok){party(b)}else{delete mine[n];keep();paint(j.taken)}}
-  catch(e){delete mine[n];keep();b.disabled=false;b.textContent="Didn't save, tap to retry"}
-});
-$("undo").onclick=async()=>{const n=nameOf(current);try{const j=await call({action:"undo",gift:n,key:mine[n]});if(j.ok){$("pop").close()}}catch(e){$("undo").textContent="Didn't work, try again"}};
-if(API){const load=()=>call({}).catch(()=>{});load();setInterval(load,30000)}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{$("pimg").src="img/"+b.dataset.pic+".jpg";$("pmsg").textContent=b.dataset.msg;$("pop").showModal();rain();});
 $("shut").onclick=()=>$("pop").close();
 </script>
 </html>
