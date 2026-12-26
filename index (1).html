@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}*{box-sizing:border-box}[hidden]{display:none!important}</style>
+<title>Kristy's birthday wishlist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Kristy Amani's birthday wishlist for January 14. A tap-through story in a deep red letter style leads to her wishes: Jordan 1 or New Balance sneakers, two Armani perfumes and surprise ideas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Pinyon+Script&family=EB+Garamond:wght@500;700&display=swap">
+<style>
+/* Layout: sunny hero, tap-through story card, wish cards. One yellow look in both themes. */
+:root{--sun:#f4e6d8;--butter:#faf3e8;--cocoa:#3a0208;--rust:#86101a;--white:#faf3e8;--wine:#3a0004;color-scheme:light}
+body{background:var(--wine);color:var(--cocoa);font:500 18px/1.55 "EB Garamond",Georgia,serif}
+main{max-width:620px;margin:auto;padding-block:36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.8rem,15vw,5rem);color:var(--white);text-shadow:4px 4px 0 var(--rust),8px 8px 0 var(--cocoa)}
+h2{color:var(--white);font-size:1.8rem;margin:36px 0 14px}
+.spark{letter-spacing:.5em;color:var(--rust);font-size:1.4rem}
+.pill{display:inline-block;background:var(--cocoa);color:var(--butter);border-radius:99px;padding:8px 18px;font-weight:700;margin-top:18px}
+.box{background:var(--white);border:1px solid var(--rust);border-radius:14px;box-shadow:6px 6px 0 #0005;padding:20px;margin-bottom:18px}
+#story{margin-top:30px}#story p{margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+button{font:700 16px "EB Garamond",Georgia,serif;background:var(--sun);color:var(--cocoa);border:3px solid var(--cocoa);border-radius:99px;box-shadow:3px 3px 0 var(--cocoa);padding:10px 18px;cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:none}
+:focus-visible{outline:3px dashed var(--rust);outline-offset:3px}
+.icon{font-size:2.6rem;line-height:1.3}
+#surprise{font-weight:700;min-height:3.2em}
+.bit{position:fixed;top:-30px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bit{display:none}}
+.face{width:170px;height:170px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid var(--white);box-shadow:6px 6px 0 #0005}
+.photo{display:block;width:100%;height:380px;object-fit:contain;margin:0 0 14px;border-radius:16px}
+.pics{display:flex;gap:10px;margin-bottom:12px}.pics img{flex:1;min-width:0;height:240px;object-fit:contain;border-radius:14px;background:#fff}
+dialog{width:min(420px,90vw);max-height:92vh;box-sizing:border-box;border:4px solid var(--cocoa);border-radius:26px;background:var(--butter);color:var(--cocoa);text-align:center;padding:18px}
+dialog::backdrop{background:#4a2a12cc}dialog img{width:100%;max-height:55vh;object-fit:contain;border-radius:16px}
+header{color:var(--white);margin:28px 0}
+.script{font-family:"Pinyon Script",cursive;line-height:1.1}
+.happy{font-size:3.6rem;margin-bottom:-6px}.name{font-size:3.4rem}.date{letter-spacing:.3em;margin:4px 0}
+h1{font:900 clamp(2.6rem,14vw,5.4rem)/1 "Playfair Display",Georgia,serif;color:var(--white);text-shadow:5px 5px 0 var(--rust)}
+.letter{position:relative;container-type:inline-size;max-width:420px;margin:auto}.letter>img:first-child{display:block;width:100%}
+.letter .stamp{position:absolute;left:7%;top:23.5%;width:31%;height:29.5%;object-fit:cover;object-position:50% 32%;border-radius:8px}
+.quip{font-style:italic;color:var(--rust)}
+.letter p{position:absolute;left:40%;right:5%;top:30%;margin:0;font-size:5cqw;line-height:1.2}.letter .script{font-size:9cqw;color:var(--rust)}
+.portrait{position:relative;width:68%;margin:10px auto}.portrait img{position:relative;display:block;width:100%;border-radius:200px 200px 12px 12px;border:4px solid var(--white);box-sizing:border-box}
+.portrait .ghost{position:absolute;inset:0;transform:translate(16%,-3%);opacity:.3}
+.stage{font-size:2.4rem;color:var(--rust);margin:0 0 8px}
+#clock{display:flex;justify-content:center;gap:8px}#clock div{flex:1;min-width:0;background:var(--wine);color:var(--white);border-radius:12px;padding:8px 0;font-size:14px}
+#clock b{display:block;font:700 1.8rem "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.soon #clock div{background:var(--rust);animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.06)}}
+.candle{position:relative;width:46px;height:170px;margin:14px auto}
+.wax{position:absolute;bottom:0;left:6px;width:34px;height:110px;border-radius:6px;background:repeating-linear-gradient(160deg,var(--rust) 0 18px,#a81c28 18px 26px)}
+.wax::before{content:"";position:absolute;top:-10px;left:16px;width:3px;height:11px;background:#222}
+.flame{position:absolute;left:12px;top:12px;width:22px;height:38px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 75%,#fff 0 4px,#ffb03a 9px,#e3461c);box-shadow:0 0 30px 10px #ff8a3a77;animation:flick .5s infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.08) rotate(3deg)}}
+.out .flame{opacity:0}.smoke{position:absolute;left:19px;top:24px;width:8px;height:30px;border-radius:8px;background:#9998;filter:blur(3px);opacity:0}
+.out .smoke{animation:up 2.5s forwards}@keyframes up{0%{opacity:1}100%{opacity:0;transform:translateY(-45px) scaleX(2.5)}}
+button:disabled{opacity:.55;cursor:default}
+@media (prefers-reduced-motion:reduce){.flame,.soon #clock div{animation:none!important}}
+</style>
+<main>
+<div class="letter"><img src="img/letter.jpg" alt="A gloved hand holding a sealed letter"><img class="stamp" src="img/pout.jpg" alt="Kristy blowing a kiss"><p><span class="script">You're invited</span><br>to Kristy's birthday</p></div>
+<header>
+<div class="script happy">Happy</div>
+<h1>BIRTHDAY</h1>
+<div class="portrait"><img class="ghost" src="img/red.jpg" alt=""><img src="img/red.jpg" alt="Kristy in a red dress"></div>
+<div class="script name">Kristy Amani</div>
+<p class="date">14 JANUARY</p>
+</header>
+<section class="box" aria-label="Countdown and candle">
+<p class="script stage" id="stage">Counting down</p>
+<div id="clock"><div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div></div>
+<div class="candle" id="candle" aria-hidden="true"><i class="flame"></i><i class="smoke"></i><i class="wax"></i></div>
+<button id="blow" disabled>Blow it out on the 14th</button>
+</section>
+<section class="box" id="story" aria-live="polite">
+<h2 style="margin-top:0;color:var(--rust)" id="st">The girl who woke the sun</h2>
+<p id="sx">Once, in the grey middle of January, the sun overslept. The whole town stayed cold and dull, until a girl named Kristy woke up on the 14th wearing red.</p>
+<img class="photo" id="simg" src="img/jelly.jpg" alt="Kristy"><div class="row" id="choices"></div>
+</section>
+
+<section aria-label="My song"><h2>My song right now</h2>
+<iframe title="Best Part by Daniel Caesar featuring H.E.R." src="https://embed.music.apple.com/de/album/best-part-feat-h-e-r/1799080774?i=1799080776&amp;l=en-GB" height="175" style="width:100%;max-width:100%;border:0;border-radius:12px" allow="autoplay *; encrypted-media *" loading="lazy"></iframe></section>
+<h2>My wishes</h2>
+<article class="box"><h3>Jordan 1s</h3><p>👟 Any style, any colour. <strong>EU 39.5 / 40</strong></p><p class="quip">My feet have been manifesting these all year.</p><button class="pick" data-pic="crown" data-msg="All hail! The Queen approves your taste. You may now kiss the crown.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/nb550.jpg" alt="New Balance"><img src="img/nb530.jpg" alt="New Balance"></div><h3>New Balance</h3><p>Like these, or surprise me. <strong>EU 39.5 / 40</strong></p><p class="quip">I promise to walk everywhere. Okay, to the fridge.</p><button class="pick" data-pic="peace" data-msg="Yo, you're getting me the NBs?! Certified bestie behaviour.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/boots.jpg" alt="Chunky boots"></div><h3>Chunky boots</h3><p>Stomping into my new year. <strong>EU 39.5 / 40</strong></p><p class="quip">Extra height, extra attitude.</p><button class="pick" data-pic="red" data-msg="Excuse me while I strike a pose. These boots and I thank you.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/power.jpg" alt="Power of You"></div><h3>Power of You</h3><p>Perfume by Emporio Armani.</p><p class="quip">So you can smell my power before you see me.</p><button class="pick" data-pic="kiss" data-msg="Mwah! You're going to make me smell so good.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/myway.jpg" alt="My Way"></div><h3>My Way</h3><p>Perfume by Giorgio Armani.</p><p class="quip">Because it's my way or my way.</p><button class="pick" data-pic="pout" data-msg="Oh, you did it your way AND my way? Obsessed.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/valentino.jpg" alt="Born in Roma"></div><h3>Born in Roma</h3><p>Valentino Donna perfume.</p><p class="quip">Born in January, smelling like Rome.</p><button class="pick" data-pic="bag" data-msg="Ciao bella! I'm basically Italian now, thanks to you.">I&#39;ll get this</button></article>
+<article class="box"><div class=pics><img src="img/phones.jpg" alt="Headphones"></div><h3>Headphones</h3><p>Soundcore Space One, like these.</p><p class="quip">Sorry, I can't hear you over my new headphones.</p><button class="pick" data-pic="jelly" data-msg="Now I can ignore everyone in style. Except you. Never you.">I&#39;ll get this</button></article>
+<article class="box"><div class="pics"><img src="img/teddy.jpg" alt="A big teddy bear"></div><h3>A stuffed toy</h3><p>Something soft to cuddle.</p><p class="quip">Wanted: cuddle partner who never steals the blanket.</p><button class="pick" data-pic="pout" data-msg="A cuddle buddy?! Careful, I might replace you with it. (Joking.)">I&#39;ll get this</button></article>
+<article class="box"><h3>Something you think I'd love</h3><p>You know me. Stuck? Shake the surprise jar.</p>
+<p id="surprise" aria-live="polite">Your idea will appear here.</p><div class="row"><p class="quip">Impress me. No pressure. (Some pressure.)</p><button id="jar">Shake the jar</button><button class="pick" data-pic="crown" data-msg="A surprise?! I am acting calm. I am not calm.">I'll surprise you</button></div></article>
+<p><button id="song">🎵 Play my birthday song</button></p>
+<p><button id="party">Send Kristy some love</button></p>
+</main>
+<dialog id="pop" aria-labelledby="pt"><h3 id="pt">Yay, thank you!</h3><img id="pimg" src="img/crown.jpg" alt="Kristy"><p id="pmsg"></p><p><small id="tip">Keep it secret from me!</small></p><button id="undo" hidden>Undo, I picked by mistake</button> <button id="shut">Close</button></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let blown=false,shown="";
+function tick(){
+const now=new Date(),y=now.getFullYear();
+let t=new Date(y,0,14);if(now>=new Date(y,0,15))t=new Date(y+1,0,14);
+const today=location.hash==="#preview"||now>=t;
+const left=today?0:Math.floor((t-now)/1000);
+$("d").textContent=Math.floor(left/86400);$("h").textContent=Math.floor(left/3600)%24;$("m").textContent=Math.floor(left/60)%60;$("s").textContent=left%60;
+const days=left/86400;
+const msg=today?"It's my birthday! Make a wish":days<=1?"Tomorrow! I can't sleep":days<=3?"Almost here, wrap those gifts":days<=7?"Birthday week has begun":days<=14?"Two weeks, start shopping":"Counting down";
+$("stage").textContent=blown?"Wish made. Thank you for loving me":msg;
+$("clock").hidden=today;
+document.body.classList.toggle("soon",!today&&days<=7);
+const state=today+":"+blown;if(state!==shown){shown=state;$("blow").disabled=!today||blown;$("blow").textContent=blown?"Happy birthday!":today?"Blow out the candle":"Blow it out on the 14th"}
+}
+$("blow").onclick=()=>{blown=true;$("candle").classList.add("out");tick();rain();sing()};
+addEventListener("hashchange",tick);tick();setInterval(tick,1000);
+
+const S={
+start:[$("st").textContent,$("sx").textContent,[["Follow her","market"]]],
+market:["A town in need","Butterfly clips in her hair, fringe bag swinging, Kristy set off to wake the sun. Which way should she go?",[["The flower field","field"],["The silver arcade","arcade"]]],
+field:["The flower field","Among the daisies an old lady sold little bottles. “One smells like your power,” she said, “and one like your way.” Kristy took both, and the flowers turned to face her.",[["Climb the hill","hill"]]],
+arcade:["The silver arcade","Under disco lights, a flip phone buzzed: “A long walk needs good shoes.” A pair of Jordan 1s waited on the dance floor, and every step she took left a glow.",[["Climb the hill","hill"]]],
+hill:["Golden hour","At the top, the sun was still snoring. Kristy didn't shout. She laughed, the big kind, and her friends who had followed her laughed too.",[["Wake up, sun","end"]]],
+end:["The end (and the beginning)","The sun opened one eye, saw all that love, and rose at once. Ever since, the town says January 14th is the warmest day of the year, whatever the weather says.",[["Read it again","start"]]]
+};
+function scene(key){const [title,text,opts]=S[key];$("st").textContent=title;$("simg").src="img/"+({market:"bag",field:"pout",arcade:"peace",hill:"red",end:"kiss"}[key]||"jelly")+".jpg";$("sx").textContent=text;const c=$("choices");c.textContent="";
+  for(const [label,next] of opts){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{scene(next);if(next==="end")rain();c.firstChild.focus({preventScroll:true})};c.append(b)}}
+function rain(){for(let i=0;i<30;i++){const s=document.createElement("span");s.className="bit";s.textContent=["🌹","✨","❤️","🦋"][i%4];s.style.left=Math.random()*92+"vw";s.style.animationDelay=Math.random()+"s";s.setAttribute("aria-hidden","true");($("pop").open?$("pop"):document.body).append(s);setTimeout(()=>s.remove(),4000)}}
+scene("start");
+
+const ideas=["A bunch of red roses","Butterfly clips or a claw clip","Layered gold necklaces or anklets","A crochet bag or top","A disposable camera for birthday memories","A red scented candle","Tinted lip gloss","A handwritten letter with a favourite photo of us"];
+let last=-1;
+$("jar").onclick=()=>{let i;do{i=Math.floor(Math.random()*ideas.length)}while(i===last);last=i;$("surprise").textContent=ideas[i]};
+$("party").onclick=rain;
+let ac;
+function sing(){
+if(ac)ac.close();ac=new (window.AudioContext||window.webkitAudioContext)();
+let t=ac.currentTime+.05;
+"392 .75,392 .25,440 1,392 1,523 1,494 2,392 .75,392 .25,440 1,392 1,587 1,523 2,392 .75,392 .25,784 1,659 1,523 1,494 1,440 2,698 .75,698 .25,659 1,523 1,587 1,523 2".split(",").forEach(n=>{
+const [f,d]=n.split(" ").map(Number),o=ac.createOscillator(),g=ac.createGain(),len=d*.45;
+o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);
+o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len});
+}
+$("song").onclick=()=>{sing();rain()};
+const API="https://script.google.com/macros/s/AKfycbykXV5dQcMpfApfM-rBnj4zj-DEKyVaw4z3pRn8bhgsrm5XLiZotVMHSex26P2eNO7Qeg/exec";
+let mine={};try{mine=JSON.parse(localStorage.getItem("mine"))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem("mine",JSON.stringify(mine))}catch(e){}};
+const gifts=[...document.querySelectorAll(".pick")].filter(b=>b.closest("article").querySelector("h3").textContent!=="Something you think I'd love");
+const nameOf=b=>b.closest("article").querySelector("h3").textContent;
+let current=null;
+async function call(q){const r=await fetch(API+"?"+new URLSearchParams(q),{cache:"no-store"});const j=await r.json();paint(j.taken);return j}
+function paint(taken){for(const b of gifts){const n=nameOf(b),has=taken.includes(n);if(!has&&mine[n]){delete mine[n];keep()}b.disabled=has&&!mine[n];b.textContent=has?(mine[n]?"You're getting this":"Already taken"):"I'll get this"}}
+function party(b){current=b;$("pimg").src="img/"+b.dataset.pic+".jpg";$("pmsg").textContent=b.dataset.msg;$("undo").hidden=!(API&&mine[nameOf(b)]);$("pop").showModal();rain()}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=async()=>{
+  const n=nameOf(b);
+  if(!API||!gifts.includes(b)||mine[n]){party(b);return}
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to lock it in";setTimeout(()=>{delete b.dataset.sure;if(b.textContent==="Tap again to lock it in")b.textContent="I'll get this"},5000);return}
+  delete b.dataset.sure;b.disabled=true;b.textContent="Saving…";
+  const key=Math.random().toString(36).slice(2);
+  try{mine[n]=key;keep();const j=await call({action:"claim",gift:n,key});if(j.ok){party(b)}else{delete mine[n];keep();paint(j.taken)}}
+  catch(e){delete mine[n];keep();b.disabled=false;b.textContent="Didn't save, tap to retry"}
+});
+$("undo").onclick=async()=>{const n=nameOf(current);try{const j=await call({action:"undo",gift:n,key:mine[n]});if(j.ok){$("pop").close()}}catch(e){$("undo").textContent="Didn't work, try again"}};
+if(API){const load=()=>call({}).catch(()=>{});load();setInterval(load,30000)}
+$("shut").onclick=()=>$("pop").close();
+</script>
+</html>
