@@ -78,6 +78,8 @@ button:disabled{opacity:.55;cursor:default}
 <img class="photo" id="simg" src="img/jelly.jpg" alt="Kristy"><div class="row" id="choices"></div>
 </section>
 
+<section aria-label="My song"><h2>My song right now</h2>
+<iframe title="Best Part by Daniel Caesar featuring H.E.R." src="https://embed.music.apple.com/de/album/best-part-feat-h-e-r/1799080774?i=1799080776&amp;l=en-GB" height="175" style="width:100%;max-width:100%;border:0;border-radius:12px" allow="autoplay *; encrypted-media *" loading="lazy"></iframe></section>
 <h2>My wishes</h2>
 <article class="box"><h3>Jordan 1s</h3><p>👟 Any style, any colour. <strong>EU 39.5 / 40</strong></p><p class="quip">My feet have been manifesting these all year.</p><button class="pick" data-pic="crown" data-msg="All hail! The Queen approves your taste. You may now kiss the crown.">I&#39;ll get this</button></article>
 <article class="box"><div class=pics><img src="img/nb550.jpg" alt="New Balance"><img src="img/nb530.jpg" alt="New Balance"></div><h3>New Balance</h3><p>Like these, or surprise me. <strong>EU 39.5 / 40</strong></p><p class="quip">I promise to walk everywhere. Okay, to the fridge.</p><button class="pick" data-pic="peace" data-msg="Yo, you're getting me the NBs?! Certified bestie behaviour.">I&#39;ll get this</button></article>
@@ -91,7 +93,7 @@ button:disabled{opacity:.55;cursor:default}
 <p id="surprise" aria-live="polite">Your idea will appear here.</p><div class="row"><p class="quip">Impress me. No pressure. (Some pressure.)</p><button id="jar">Shake the jar</button><button class="pick" data-pic="crown" data-msg="A surprise?! I am acting calm. I am not calm.">I'll surprise you</button></div></article>
 <p><button id="party">Send Kristy some love</button></p>
 </main>
-<dialog id="pop" aria-labelledby="pt"><h3 id="pt">Yay, thank you!</h3><img id="pimg" src="img/crown.jpg" alt="Kristy"><p id="pmsg"></p><p><small>Tell the other friends so nobody buys it twice. Keep it secret from me!</small></p><button id="shut">Close</button></dialog>
+<dialog id="pop" aria-labelledby="pt"><h3 id="pt">Yay, thank you!</h3><img id="pimg" src="img/crown.jpg" alt="Kristy"><p id="pmsg"></p><p><small id="tip">Keep it secret from me!</small></p><button id="undo" hidden>Undo, I picked by mistake</button> <button id="shut">Close</button></dialog>
 <script>
 const $=id=>document.getElementById(id);
 let blown=false,shown="";
@@ -108,7 +110,7 @@ $("clock").hidden=today;
 document.body.classList.toggle("soon",!today&&days<=7);
 const state=today+":"+blown;if(state!==shown){shown=state;$("blow").disabled=!today||blown;$("blow").textContent=blown?"Happy birthday!":today?"Blow out the candle":"Blow it out on the 14th"}
 }
-$("blow").onclick=()=>{blown=true;$("candle").classList.add("out");tick();rain()};
+$("blow").onclick=()=>{blown=true;$("candle").classList.add("out");tick();rain();sing()};
 addEventListener("hashchange",tick);tick();setInterval(tick,1000);
 
 const S={
@@ -128,7 +130,87 @@ const ideas=["A bunch of red roses","Butterfly clips or a claw clip","Layered go
 let last=-1;
 $("jar").onclick=()=>{let i;do{i=Math.floor(Math.random()*ideas.length)}while(i===last);last=i;$("surprise").textContent=ideas[i]};
 $("party").onclick=rain;
-document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{$("pimg").src="img/"+b.dataset.pic+".jpg";$("pmsg").textContent=b.dataset.msg;$("pop").showModal();rain();});
+let ac;
+function sing(){
+if(ac)ac.close();ac=new (window.AudioContext||window.webkitAudioContext)();
+let t=ac.currentTime+.05;
+"392 .75,392 .25,440 1,392 1,523 1,494 2,392 .75,392 .25,440 1,392 1,587 1,523 2,392 .75,392 .25,784 1,659 1,523 1,494 1,440 2,698 .75,698 .25,659 1,523 1,587 1,523 2".split(",").forEach(n=>{
+const [f,d]=n.split(" ").map(Number),o=ac.createOscillator(),g=ac.createGain(),len=d*.45;
+o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);
+o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len);t+=len});
+}
+
+const API="https://script.google.com/macros/s/AKfycbykXV5dQcMpfApfM-rBnj4zj-DEKyVaw4z3pRn8bhgsrm5XLiZotVMHSex26P2eNO7Qeg/exec";
+let mine={};try{mine=JSON.parse(localStorage.getItem("mine"))||{}}catch(e){}
+const keep=()=>{try{localStorage.setItem("mine",JSON.stringify(mine))}catch(e){}};
+const gifts=[...document.querySelectorAll(".pick")].filter(b=>b.closest("article").querySelector("h3").textContent!=="Something you think I'd love");
+const nameOf=b=>b.closest("article").querySelector("h3").textContent;
+let current=null;
+async function call(q){const r=await fetch(API+"?"+new URLSearchParams(q),{cache:"no-store"});const j=await r.json();paint(j.taken);return j}
+function paint(taken){for(const b of gifts){const n=nameOf(b),has=taken.includes(n);if(!has&&mine[n]){delete mine[n];keep()}b.disabled=has&&!mine[n];b.textContent=has?(mine[n]?"You're getting this":"Already taken"):"I'll get this"}}
+function party(b){current=b;$("pimg").src="img/"+b.dataset.pic+".jpg";$("pmsg").textContent=b.dataset.msg;$("undo").hidden=!(API&&mine[nameOf(b)]);$("pop").showModal();rain()}
+document.querySelectorAll(".pick").forEach(b=>b.onclick=async()=>{
+  const n=nameOf(b);
+  if(!API||!gifts.includes(b)||mine[n]){party(b);return}
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to lock it in";setTimeout(()=>{delete b.dataset.sure;if(b.textContent==="Tap again to lock it in")b.textContent="I'll get this"},5000);return}
+  delete b.dataset.sure;b.disabled=true;b.textContent="Saving…";
+  const key=Math.random().toString(36).slice(2);
+  try{mine[n]=key;keep();const j=await call({action:"claim",gift:n,key});if(j.ok){party(b)}else{delete mine[n];keep();paint(j.taken)}}
+  catch(e){delete mine[n];keep();b.disabled=false;b.textContent="Didn't save, tap to retry"}
+});
+$("undo").onclick=async()=>{const n=nameOf(current);try{const j=await call({action:"undo",gift:n,key:mine[n]});if(j.ok){$("pop").close()}}catch(e){$("undo").textContent="Didn't work, try again"}};
+if(API){const load=()=>call({}).catch(()=>{});load();setInterval(load,30000)}
 $("shut").onclick=()=>$("pop").close();
+</script>
+<style>
+#cover{min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;box-sizing:border-box;padding:30px 16px;border:3px double #d8b26a;border-radius:8px 22px 22px 8px;background:linear-gradient(90deg,#24000300 0,#240003 26px,#6b0710 27px,#520309);color:var(--white);box-shadow:8px 8px 0 #0006;cursor:pointer;transform-origin:left;transition:transform 1.1s,opacity 1.1s}
+#cover.open{transform:perspective(1200px) rotateY(-100deg);opacity:0}
+#cover .t{font:400 3.4rem/1.1 "Pinyon Script",cursive}
+.seal{width:190px;height:190px;box-sizing:border-box;padding:16px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#e04a55,#86101a 55%,#4a0208);box-shadow:0 6px 14px #0008}
+.seal img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:50%;border:2px solid #d8b26a;box-sizing:border-box}
+.leaf{transform-origin:left;animation:turn .7s ease}@keyframes turn{from{transform:perspective(1200px) rotateY(-70deg);opacity:.2}}
+.chapter{color:var(--white);font:400 2.4rem "Pinyon Script",cursive;margin:0 0 12px}
+nav.turner{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--white);margin-top:18px}
+.note{font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){.leaf{animation:none}#cover{transition:none}}
+</style>
+<script>
+(function(){
+const main=document.querySelector("main"),q=s=>main.querySelector(s);
+const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
+const leaves=[];
+function leaf(title,...nodes){const d=mk("div","leaf");if(title)d.append(mk("p","chapter",title));d.append(...nodes);leaves.push(d)}
+const songBox=q('section[aria-label="My song"]'),arts=[...main.querySelectorAll("article")],party=document.getElementById("party");
+leaf("",q(".letter"));
+leaf("",q("header"));
+leaf("The wishing candle",q('section[aria-label="Countdown and candle"]'));
+leaf("Chapter one",document.getElementById("story"));
+leaf("Chapter two",songBox);
+arts.forEach((a,i)=>leaf("Chapter three: wish "+(i+1),a));
+const note=mk("section","box note",'<p class="script stage">To my favourite people</p><p>Thank you for being there for me, on the loud days and the quiet ones.</p><p>Whatever you get me, I will treasure it, because it came from you. What matters most of all is your love.</p><p class="script stage">With all my heart, Kristy</p>');
+leaf("The end",note,party);
+const cover=mk("button","",'<span class="t">The Book of Kristy</span><span class="seal"><img src="img/kiss.jpg" alt="Kristy blowing a kiss"></span><span>Tap the seal to open</span>');
+cover.id="cover";cover.type="button";
+const back=mk("button","","Back"),next=mk("button","","Next page"),num=mk("span"),nav=mk("nav","turner");
+back.type=next.type="button";nav.append(back,num,next);
+main.textContent="";main.append(cover,...leaves,nav);
+leaves.forEach(l=>l.hidden=true);nav.hidden=true;
+let at=0,opened=false;
+function show(n){at=Math.max(0,Math.min(leaves.length-1,n));leaves.forEach((l,i)=>l.hidden=i!==at);num.textContent=(at+1)+" / "+leaves.length;back.disabled=at===0;next.disabled=at===leaves.length-1;scrollTo(0,0)}
+function magic(){try{
+const ac=new (window.AudioContext||window.webkitAudioContext)();
+function bell(f,t,len,vol){[1,2,3].forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;const at=ac.currentTime+t;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol/(1+i*3),at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+len);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+len)})}
+[523,587,659,784,880,1047,1175,1319,1568,1760,2093].forEach((f,i)=>bell(f,i*.07,1.2,.09));
+[659,784,1047,988,880,784,880,1047,1319,1175,1047,880,784,988,1175,1047].forEach((f,i)=>bell(f,1+i*.42,1.4,.14));
+[262,349,392,262,349,262].forEach((f,i)=>bell(f,1+i*1.26,1.8,.08));
+[1047,1319,1568,2093].forEach((f,i)=>bell(f,7.8+i*.12,2.5,.09));
+}catch(e){}}
+cover.onclick=()=>{if(opened)return;opened=true;magic();rain();cover.classList.add("open");setTimeout(()=>{cover.hidden=true;nav.hidden=false;show(0)},1100)};
+back.onclick=()=>show(at-1);next.onclick=()=>show(at+1);
+addEventListener("keydown",e=>{if(!opened||document.getElementById("pop").open)return;if(e.key==="ArrowRight")show(at+1);if(e.key==="ArrowLeft")show(at-1)});
+let x=null,y=0;
+addEventListener("touchstart",e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener("touchend",e=>{if(x===null||!opened||document.getElementById("pop").open)return;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;x=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)show(at+(dx<0?1:-1))});
+})();
 </script>
 </html>
